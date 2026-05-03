@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TiktokStreakSaver.MainPage"
+             Title="x3nc1 Streak Saver"
+             BackgroundColor="#050505"> <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            
+            <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12" Margin="0,0,0,8">
+                <Frame Grid.Column="0" 
+                       BackgroundColor="#0A0A0A" 
+                       BorderColor="#00FF00"
+                       CornerRadius="0" 
+                       Padding="12"
+                       HasShadow="True">
+                    <Label Text="🔥" FontSize="28" HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Frame>
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                    <Label Text="STREAK SAVER" 
+                           FontSize="26" 
+                           FontAttributes="Bold"
+                           TextColor="#00FF00"
+                           CharacterSpacing="2"/> <Label x:Name="StatusLabel" 
+                           Text="Not scheduled" 
+                           FontSize="14"
+                           TextColor="#FF00FF"/> </VerticalStackLayout>
+            </Grid>
+
+            <Frame BackgroundColor="#0A0A0A"
+                   BorderColor="#333333"
+                   CornerRadius="0"
+                   Padding="16"
+                   HasShadow="False">
+                <Grid RowDefinitions="Auto, Auto, Auto" RowSpacing="12">
+                    <Grid Grid.Row="0" ColumnDefinitions="*, Auto">
+                        <Label Text="[ SCHEDULE STATUS ]" 
+                               FontSize="16" 
+                               FontAttributes="Bold"
+                               TextColor="#00FF00"/>
+                        <Switch x:Name="ScheduleSwitch" 
+                                Grid.Column="1"
+                                OnColor="#FF00FF"
+                                ThumbColor="#050505"
+                                Toggled="OnScheduleToggled"/>
+                    </Grid>
+                    
+                    <VerticalStackLayout Grid.Row="1" Spacing="4">
+                        <Label Text="> Last Run:" 
+                               FontSize="12" 
+                               TextColor="#888888"/>
+                        <Label x:Name="LastRunLabel" 
+                               Text="Never" 
+                               FontSize="14"
+                               TextColor="#FFFFFF"/>
+                    </VerticalStackLayout>
+                    
+                    <VerticalStackLayout Grid.Row="2" Spacing="4">
+                        <Label Text="> Next Run:" 
+                               FontSize="12" 
+                               TextColor="#888888"/>
+                        <Label x:Name="NextRunLabel" 
+                               Text="Not scheduled" 
+                               FontSize="14"
+                               TextColor="#FFFFFF"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Frame>
+
+            <Grid>
+                <Button x:Name="LoginButton"
+                        Text="[ LOGIN TO TIKTOK ]"
+                        BackgroundColor="#111111"
+                        TextColor="#FF00FF"
+                        BorderColor="#FF00FF"
+                        BorderWidth="1"
+                        FontAttributes="Bold"
+                        CornerRadius="0"
+                        HeightRequest="50"
+                        Clicked="OnLoginClicked"/>
+                
+                <HorizontalStackLayout x:Name="SessionCheckingIndicator" 
+                                       IsVisible="False"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"
+                                       Spacing="8">
+                    <ActivityIndicator IsRunning="True" 
+                                       Color="#00FF00" 
+                                       HeightRequest="20" 
+                                       WidthRequest="20"/>
+                    <Label Text="Bypassing session..." 
+                           TextColor="#00FF00" 
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </Grid>
+            
+            <WebView x:Name="SessionCheckWebView"
+                     HeightRequest="0" WidthRequest="0" IsVisible="False"
+                     Navigated="OnSessionCheckNavigated"/>
+
+            <Frame BackgroundColor="#0A0A0A"
+                   BorderColor="#333333"
+                   CornerRadius="0"
+                   Padding="16"
+                   HasShadow="False">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="[ PAYLOAD MESSAGE ]" 
+                           FontSize="16" 
+                           FontAttributes="Bold"
+                           TextColor="#00FF00"/>
+                    
+                    <Border Stroke="#FF00FF" 
+                            StrokeThickness="1" 
+                            StrokeShape="Rectangle">
+                        <Editor x:Name="MessageEditor"
+                                Placeholder="Enter your streak message..."
+                                PlaceholderColor="#555555"
+                                TextColor="#FFFFFF"
+                                BackgroundColor="#050505"
+                                HeightRequest="80"
+                                Margin="8"
+                                TextChanged="OnMessageChanged"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#0A0A0A"
+                   BorderColor="#333333"
+                   CornerRadius="0"
+                   Padding="16"
+                   HasShadow="False">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Text="[ TARGETS ]" 
+                               FontSize="16" 
+                               FontAttributes="Bold"
+                               TextColor="#00FF00"/>
+                        <Button Grid.Column="1"
+                                Text="+ ADD"
+                                BackgroundColor="#111111"
+                                TextColor="#FF00FF"
+                                BorderColor="#FF00FF"
+                                BorderWidth="1"
+                                FontSize="12"
+                                FontAttributes="Bold"
+                                HeightRequest="32"
+                                Padding="12,0"
+                                CornerRadius="0"
+                                Clicked="OnAddFriendClicked"/>
+                    </Grid>
+                    
+                    <VerticalStackLayout x:Name="AddFriendPanel" IsVisible="False" Spacing="8">
+                        <Border Stroke="#00FF00" StrokeThickness="1" StrokeShape="Rectangle">
+                            <Entry x:Name="NewFriendUsernameEntry"
+                                   Placeholder="Target username (no @)"
+                                   PlaceholderColor="#555555"
+                                   TextColor="#FFFFFF"
+                                   BackgroundColor="#050505"
+                                   Margin="8,4"/>
+                        </Border>
+                        <Border Stroke="#00FF00" StrokeThickness="1" StrokeShape="Rectangle">
+                            <Entry x:Name="NewFriendDisplayNameEntry"
+                                   Placeholder="Alias (optional)"
+                                   PlaceholderColor="#555555"
+                                   TextColor="#FFFFFF"
+                                   BackgroundColor="#050505"
+                                   Margin="8,4"/>
+                        </Border>
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="8">
+                            <Button Text="ABORT"
+                                    BackgroundColor="#111111"
+                                    TextColor="#888888"
+                                    BorderColor="#888888"
+                                    BorderWidth="1"
+                                    CornerRadius="0"
+                                    HeightRequest="40"
+                                    Clicked="OnCancelAddFriend"/>
+                            <Button Grid.Column="1"
+                                    Text="INJECT"
+                                    BackgroundColor="#111111"
+                                    TextColor="#00FF00"
+                                    BorderColor="#00FF00"
+                                    BorderWidth="1"
+                                    CornerRadius="0"
+                                    HeightRequest="40"
+                                    Clicked="OnSaveFriend"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                    
+                    <VerticalStackLayout x:Name="FriendsListContainer" Spacing="8">
+                        <Label x:Name="NoFriendsLabel" 
+                               Text="No targets acquired. Tap '+ ADD'."
+                               FontSize="14"
+                               TextColor="#555555"
+                               HorizontalOptions="Center"
+                               IsVisible="True"/>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                <Button Text="SYS_PERMS"
+                        BackgroundColor="#111111"
+                        TextColor="#888888"
+                        BorderColor="#888888"
+                        BorderWidth="1"
+                        CornerRadius="0"
+                        HeightRequest="50"
+                        Clicked="OnPermissionsClicked"/>
+                <Button Grid.Column="1"
+                        x:Name="RunNowButton"
+                        Text="EXECUTE"
+                        BackgroundColor="#111111"
+                        TextColor="#00FF00"
+                        BorderColor="#00FF00"
+                        BorderWidth="1"
+                        FontAttributes="Bold"
+                        CornerRadius="0"
+                        HeightRequest="50"
+                        Clicked="OnRunNowClicked"/>
+            </Grid>
+
+            <Frame BackgroundColor="#0A0A0A"
+                   BorderColor="#333333"
+                   CornerRadius="0"
+                   Padding="16"
+                   HasShadow="False">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="[ SYSTEM LOGS ]" 
+                           FontSize="16" 
+                           FontAttributes="Bold"
+                           TextColor="#00FF00"/>
+                    
+                    <VerticalStackLayout x:Name="HistoryContainer" Spacing="8">
+                        <Label x:Name="NoHistoryLabel" 
+                               Text="Awaiting execution..."
+                               FontSize="14"
+                               TextColor="#555555"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#050505"
+                   BorderColor="#FF00FF"
+                   BorderWidth="2"
+                   CornerRadius="0"
+                   Padding="16"
+                   Margin="0, 10, 0, 0"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                    <Label Text="/// DEVELOPER ///" 
+                           FontSize="12" 
+                           FontAttributes="Bold"
+                           TextColor="#00FF00"
+                           HorizontalOptions="Center"
+                           CharacterSpacing="3"/>
+                    <Label Text="x3nc1" 
+                           FontSize="24" 
+                           FontAttributes="Bold"
+                           TextColor="#FF00FF"
+                           HorizontalOptions="Center"
+                           CharacterSpacing="2"/>
+                    <Label Text="SYSTEM_OVERRIDE_ENABLED" 
+                           FontSize="10" 
+                           FontAttributes="Italic"
+                           TextColor="#555555"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+            
+            <BoxView HeightRequest="20" Color="Transparent"/>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

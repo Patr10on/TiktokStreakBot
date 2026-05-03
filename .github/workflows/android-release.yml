@@ -1,0 +1,34 @@
+name: Android Build x3nc1
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Kodu Cek
+      uses: actions/checkout@v4
+
+    - name: .NET 9 Kur
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 9.0.x
+
+    - name: MAUI Android Altyapisini Indir
+      run: dotnet workload install maui-android
+
+    - name: Kutuphaneleri Guncelle
+      run: dotnet restore src/TiktokStreakSaver/TiktokStreakSaver.csproj
+
+    - name: APK'yi Derle
+      run: dotnet build src/TiktokStreakSaver/TiktokStreakSaver.csproj -c Release -f net9.0-android /p:AndroidPackageFormat=Apk /p:AndroidKeyStore=false
+
+    - name: Hazir APK'yi Yukle
+      uses: actions/upload-artifact@v4
+      with:
+        name: x3nc1-StreakSaver-APK
+        path: src/TiktokStreakSaver/bin/Release/net9.0-android/*-Signed.apk
