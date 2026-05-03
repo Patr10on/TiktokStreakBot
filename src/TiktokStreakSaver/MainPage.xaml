@@ -242,7 +242,7 @@
 
             <Frame BackgroundColor="#050505"
                    BorderColor="#FF00FF"
-                   BorderWidth="2"
+                   
                    CornerRadius="0"
                    Padding="16"
                    Margin="0, 10, 0, 0"
